@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Spot Price Watch</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #222;
+      line-height: 1.55;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
+    h2 { font-size: 1.15rem; margin-top: 2rem; }
+    .effective { color: #666; font-size: 0.9rem; }
+    code { background: #f4f4f4; padding: 0 0.25rem; border-radius: 3px; }
+    a { color: #1565C0; }
+    footer { margin-top: 3rem; color: #666; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p class="effective">Spot Price Watch · Effective 2026-04-19</p>
+
+<h2>Short version</h2>
+<p>
+  Spot Price Watch does not collect, store, or share any personal data.
+  There is no analytics, no crash reporting, no advertising, and no
+  user accounts. The only network request the app makes is to
+  Nord Pool's public data portal to fetch electricity prices.
+</p>
+
+<h2>What data the app handles</h2>
+<p>
+  The app stores a small amount of information <strong>on your watch only</strong>,
+  never on a remote server:
+</p>
+<ul>
+  <li>Your chosen price region (e.g. Finland, Sweden SE3, Denmark DK1)</li>
+  <li>Your display preferences (VAT toggle, 15-minute vs. hourly resolution)</li>
+  <li>Your notification settings and thresholds</li>
+  <li>A cached copy of the last fetched electricity prices so the watch
+      can show something after a reboot or when offline</li>
+</ul>
+<p>
+  Uninstalling the app removes all of this.
+</p>
+
+<h2>Network usage</h2>
+<p>
+  The app fetches electricity prices from Nord Pool's public data API
+  (<code>dataportal-api.nordpoolgroup.com</code>). No authentication
+  or account is used, and no identifying information about you or your
+  device is sent in the request — just the region and date you want
+  prices for.
+</p>
+
+<h2>Permissions the app requests, and why</h2>
+<ul>
+  <li><strong>Internet / Network state</strong> — to fetch prices and
+      retry after connection drops.</li>
+  <li><strong>Post notifications</strong> — to show the price alerts
+      and next-day-prices notification that you explicitly enable in
+      the app's settings.</li>
+  <li><strong>Vibrate</strong> — haptic feedback when you drag on the
+      dial to select a time slot.</li>
+  <li><strong>Run at boot / Wake lock</strong> — so scheduled price
+      checks survive a device restart and fire on time.</li>
+  <li><strong>Full-screen intent</strong> — optional; used only if you
+      enable high/low-price alerts, so the alert pops up over the
+      watch face.</li>
+</ul>
+
+<h2>Third-party services</h2>
+<p>
+  Nord Pool Group operates the data API the app reads from. Their own
+  privacy handling is not controlled by this app. See
+  <a href="https://www.nordpoolgroup.com/en/privacy-policy-/">Nord Pool's privacy policy</a>
+  for their practices.
+</p>
+<p>
+  The app uses no other third-party services — no Google Analytics,
+  Firebase, Crashlytics, AdMob, or similar.
+</p>
+
+<h2>Children</h2>
+<p>
+  The app is not directed at children. It collects no personal data
+  from anyone, so it is inherently compliant with rules such as COPPA
+  and GDPR provisions for minors.
+</p>
+
+<h2>Changes to this policy</h2>
+<p>
+  If the app's data handling ever changes, this page will be updated
+  and the effective date above bumped. Older versions remain visible
+  in the repository history.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Questions? Open an issue on
+  <a href="https://github.com/kortsi/spot-price-watch-site/issues">the support repository</a>.
+</p>
+
+<footer>
+  <p>
+    <a href="./">← Back to Spot Price Watch</a>
+  </p>
+</footer>
+
+</body>
+</html>
