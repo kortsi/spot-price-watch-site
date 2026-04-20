@@ -5,7 +5,7 @@ This is the public support and documentation site for
 prices from the Nord Pool market.
 
 - **App**: [Google Play Store listing](https://play.google.com/store/apps/details?id=io.kortelainen.spotpricewatch) *(link goes live after publication)*
-- **Privacy policy**: [privacy-policy.html](https://kortsi.github.io/spot-price-watch-site/privacy-policy.html)
+- **Privacy policy**: [privacy-policy.html](https://spotpricewatch.kortelainen.io/privacy-policy.html)
 - **Bug reports / feature requests**: [Open an issue](https://github.com/kortsi/spot-price-watch-site/issues)
 
 ## What is this repository?
