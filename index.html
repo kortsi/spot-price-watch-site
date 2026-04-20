@@ -5,32 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spot Price Watch</title>
   <style>
+    /* Base font-size bumped so text stays readable on phones in
+       "Request desktop site" mode — desktop-mode ignores our
+       viewport meta, renders at ~980px, then scales to fit the
+       phone screen (~40% zoom). Larger base text absorbs that. */
+    html { font-size: 17px; background: #15171c; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 720px;
+      /* Narrower max-width = less content width for desktop-mode to
+         shrink, which keeps the phone-in-desktop-mode render less
+         zoomed-out. On a real desktop it just looks slightly more
+         compact. */
+      max-width: 620px;
       margin: 2rem auto;
       padding: 0 1rem;
-      color: #222;
-      line-height: 1.55;
+      background: #15171c;
+      color: #e2e5eb;
+      line-height: 1.6;
     }
-    h1 { font-size: 1.8rem; margin-bottom: 0.2rem; }
-    .tagline { color: #666; margin-top: 0; }
-    h2 { font-size: 1.15rem; margin-top: 2rem; }
+    h1 { font-size: 1.9rem; margin-bottom: 0.2rem; color: #ffffff; }
+    .tagline { color: #8f96a3; margin-top: 0; font-size: 1.05rem; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; color: #ffffff; }
     ul.links { list-style: none; padding: 0; }
-    ul.links li { padding: 0.5rem 0; }
-    ul.links a { color: #1565C0; text-decoration: none; font-weight: 500; }
-    ul.links a:hover { text-decoration: underline; }
+    /* Slightly taller tap targets help on phone-desktop-mode where
+       the real rendered height of a link becomes very small. */
+    ul.links li { padding: 0.65rem 0; }
+    ul.links a { color: #60a5fa; text-decoration: none; font-weight: 500; }
+    ul.links a:hover { color: #7cb4fc; text-decoration: underline; }
     ol.beta-steps { padding-left: 1.25rem; }
-    ol.beta-steps li { padding: 0.4rem 0; }
-    a { color: #1565C0; }
-    code { background: #f4f4f4; padding: 0 0.25rem; border-radius: 3px; }
-    footer { margin-top: 3rem; color: #666; font-size: 0.85rem; }
+    ol.beta-steps li { padding: 0.5rem 0; }
+    a { color: #60a5fa; }
+    a:hover { color: #7cb4fc; }
+    code { background: #242831; padding: 0 0.25rem; border-radius: 3px; }
+    b, strong { color: #ffffff; }
+    footer { margin-top: 3rem; color: #8f96a3; font-size: 0.9rem; }
+
+    /* Watch screenshots shown as circular icons — Wear OS is round,
+       the raw 480x480 captures include black corners that on the
+       dark page background blend into nothing. The border-radius:
+       50% mask makes the transition seamless. */
+    .screenshots {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin: 1.5rem 0 2rem;
+      flex-wrap: wrap;
+    }
+    .screenshots figure {
+      margin: 0;
+      text-align: center;
+    }
+    .screenshots img {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: #000;
+      display: block;
+    }
+    .screenshots figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+      color: #8f96a3;
+    }
   </style>
 </head>
 <body>
 
 <h1>Spot Price Watch</h1>
 <p class="tagline">Electricity spot prices on your Wear OS watch.</p>
+
+<div class="screenshots">
+  <figure>
+    <img src="screenshots/main-dial.png" alt="Price dial showing 12 hours of electricity prices around the clock face, color-coded from blue (cheap) to red (expensive)">
+    <figcaption>Live dial</figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/today-chart.png" alt="24-hour chart of today's electricity prices with cheapest and most expensive three-hour blocks highlighted">
+    <figcaption>Today chart</figcaption>
+  </figure>
+</div>
 
 <h2>About</h2>
 <p>
@@ -56,17 +109,30 @@
     — any Google account works; anyone can join.
   </li>
   <li>
-    Open the
+    On a browser signed into the same Google account, open the
     <a href="https://play.google.com/apps/testing/io.kortelainen.spotpricewatch">tester opt-in page</a>
-    in any browser (signed in with the same Google account).
+    and confirm. This is a one-time step that tells Google you want to be a tester and
+    unlocks the app in the Play Store for you.
   </li>
   <li>
-    Install from the Play Store on the phone paired to your Wear OS
-    watch. The app syncs to the watch automatically.
+    From a <b>desktop or laptop browser</b>, open the
+    <a href="https://play.google.com/store/apps/details?id=io.kortelainen.spotpricewatch&hl=en-US">Spot Price Watch Play Store page</a>
+    and install the app. Play Store web will let you pick your watch as the install target,
+    and the app will install to the watch within a few minutes.
   </li>
 </ol>
 <p>
-  Stay enrolled for about 14 days and you've helped meet Google's
+    Opening the Play Store page from a phone browser often fails — it typically opens the 
+    Play Store App, which says "not compatible", because the app does not run on a phone,
+    but it does not offer to install on the watch either, unfortunately.
+</p>
+<p>
+    Two workarounds I know of: 1) Use a desktop browser, or 2) Firefox on the phone may also work
+    when requesting the desktop version of the site before opening the Play Store page,
+    although this seems to be less reliable than using a desktop browser.
+</p>
+<p>
+  Please stay enrolled for at least 14 days and you've helped meet Google's
   closed-testing requirement. Feedback, bugs, ideas:
   <a href="https://github.com/kortsi/spot-price-watch-site/issues">open an issue</a>
   or email the testers group.
